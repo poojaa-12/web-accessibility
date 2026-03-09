@@ -1,0 +1,210 @@
+/*
+Theme Name: Accessible WP Theme
+Theme URI: https://example.com/accessible-wp-theme
+Description: A minimal, accessibility-focused WordPress theme optimized for Lighthouse audits.
+Author: Your Name
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: accessible-wp-theme
+*/
+
+/* Basic reset and typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+a {
+  color: #1d4ed8;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Layout landmarks */
+header[role="banner"],
+nav[role="navigation"],
+main[role="main"],
+footer[role="contentinfo"] {
+  padding-inline: 1.5rem;
+}
+
+header[role="banner"] {
+  padding-block: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+main[role="main"] {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-block: 1.5rem 3rem;
+}
+
+footer[role="contentinfo"] {
+  padding-block: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #111827;
+  color: #ffffff;
+  z-index: 50;
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
+}
+
+/* Navigation */
+.site-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.site-description {
+  margin: 0.25rem 0 0;
+  color: #4b5563;
+}
+
+.primary-nav {
+  margin-top: 0.75rem;
+}
+
+.primary-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary-nav a {
+  text-decoration: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.25rem;
+}
+
+.primary-nav a:focus-visible,
+.primary-nav a[aria-current="page"] {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+.primary-nav a[aria-current="page"] {
+  background-color: #e5e7eb;
+}
+
+/* Content */
+.entry-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.entry-meta {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.entry-content {
+  font-size: 1rem;
+  color: #111827;
+}
+
+.entry-content h2,
+.entry-content h3 {
+  margin-top: 1.5rem;
+}
+
+.entry-content p {
+  margin-bottom: 1rem;
+}
+
+/* Forms */
+form {
+  max-width: 32rem;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.25rem;
+  border: 1px solid #d1d5db;
+  font: inherit;
+}
+
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+  border-color: #111827;
+}
+
+button,
+input[type="submit"],
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+button:hover,
+button:focus-visible,
+input[type="submit"]:hover,
+input[type="submit"]:focus-visible,
+.button:hover,
+.button:focus-visible {
+  background-color: #000000;
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+/* Accessibility helpers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
